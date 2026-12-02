@@ -123,7 +123,9 @@ public class MnpApplication {
             exchange.getResponseHeaders().set("Referrer-Policy", "strict-origin-when-cross-origin");
             exchange.getResponseHeaders().set("Content-Security-Policy",
                     "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; "
-                            + "script-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'");
+                            + "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; "
+                            + "connect-src 'self' https://*.supabase.co wss://*.supabase.co; "
+                            + "frame-ancestors 'none'");
             exchange.sendResponseHeaders(200, "HEAD".equalsIgnoreCase(exchange.getRequestMethod()) ? -1 : body.length);
             if (!"HEAD".equalsIgnoreCase(exchange.getRequestMethod())) {
                 try (OutputStream out = exchange.getResponseBody()) { out.write(body); }
