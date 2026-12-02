@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - MNP Management System</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a3a8f'/%3E%3Ctext x='32' y='43' font-size='28' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EM%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <h2 class="logo">MNP System &middot; Admin</h2>
+            <div class="nav-links">
+                <a href="admin-dashboard.html">Dashboard</a>
+                <a href="requests.html">All Requests</a>
+                <a href="admin-login.html" id="admin-logout-link">Logout</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="dashboard-greeting">
+            <h1 id="admin-name">Hello, Admin</h1>
+            <p>Overview of all Mobile Number Portability requests.</p>
+        </section>
+
+        <section class="action-cards stats-grid" id="admin-stats">
+            <div class="action-card stat-card">
+                <h3 id="stat-total">0</h3>
+                <p>Total Requests</p>
+            </div>
+            <div class="action-card stat-card">
+                <h3 id="stat-pending">0</h3>
+                <p>Pending</p>
+            </div>
+            <div class="action-card stat-card">
+                <h3 id="stat-approved">0</h3>
+                <p>Approved</p>
+            </div>
+            <div class="action-card stat-card">
+                <h3 id="stat-rejected">0</h3>
+                <p>Rejected</p>
+            </div>
+            <div class="action-card stat-card">
+                <h3 id="stat-completed">0</h3>
+                <p>Completed</p>
+            </div>
+            <div class="action-card stat-card">
+                <h3 id="stat-cancelled">0</h3>
+                <p>Cancelled</p>
+            </div>
+        </section>
+
+        <section class="requests-section">
+            <div class="section-header">
+                <h2>Latest Requests</h2>
+                <a href="requests.html" class="btn">Manage All Requests</a>
+            </div>
+            <div class="table-wrapper">
+            <table class="request-table">
+                <thead>
+                    <tr>
+                        <th>Request ID</th>
+                        <th>User</th>
+                        <th>Mobile</th>
+                        <th>Donor &rarr; Recipient</th>
+                        <th>Status</th>
+                        <th>Submitted</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-latest-body">
+                    <tr>
+                        <td colspan="7" style="text-align:center;">Loading...</td>
+                    </tr>
+                </tbody>
+            </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 MNP Management System. All rights reserved.</p>
+    </footer>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/script.js"></script>
+</body>
+
+</html>

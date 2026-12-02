@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Requests - MNP Admin</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a3a8f'/%3E%3Ctext x='32' y='43' font-size='28' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EM%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <h2 class="logo">MNP System &middot; Admin</h2>
+            <div class="nav-links">
+                <a href="admin-dashboard.html">Dashboard</a>
+                <a href="requests.html">All Requests</a>
+                <a href="admin-login.html" id="admin-logout-link">Logout</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="dashboard-greeting">
+            <h1>All MNP Requests</h1>
+            <p>Review, approve or reject porting requests.</p>
+        </section>
+
+        <section class="requests-section" style="margin-top:30px;">
+            <div class="filter-bar">
+                <label for="status-filter">Filter by status:</label>
+                <select id="status-filter">
+                    <option value="All">All</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Approved">Approved</option>
+                    <option value="Rejected">Rejected</option>
+                    <option value="Completed">Completed</option>
+                </select>
+                <input type="search" id="admin-search" placeholder="Search ID, mobile, name, UPC..." style="flex:1; min-width:180px; padding:8px 12px; border:1px solid #ccc; border-radius:6px;">
+                <button class="btn btn-small" id="refresh-btn">Refresh</button>
+            </div>
+
+            <div class="table-wrapper">
+            <table class="request-table">
+                <thead>
+                    <tr>
+                        <th>Request ID</th>
+                        <th>User</th>
+                        <th>Mobile</th>
+                        <th>Current Network</th>
+                        <th>New Network</th>
+                        <th>UPC</th>
+                        <th>Status</th>
+                        <th>Submitted</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-requests-body">
+                    <tr>
+                        <td colspan="9" style="text-align:center;">Loading requests...</td>
+                    </tr>
+                </tbody>
+            </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 MNP Management System. All rights reserved.</p>
+    </footer>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/script.js"></script>
+</body>
+
+</html>

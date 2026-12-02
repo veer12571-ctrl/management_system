@@ -1,0 +1,21 @@
+previews:
+  generation: off
+
+services:
+  - type: web
+    name: mnp-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: DB_URL
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASS
+        sync: false
+      - key: CORS_ALLOW_ORIGIN
+        sync: false

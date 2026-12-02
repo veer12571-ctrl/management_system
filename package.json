@@ -1,0 +1,11 @@
+{
+  "name": "mnp-management-system-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build-frontend.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

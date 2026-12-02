@@ -1,0 +1,30 @@
+# Build output / Java
+*.class
+*.log
+backend/classes/
+out/
+target/
+bin/
+backup/
+dist/
+node_modules/
+package-lock.json
+
+# Deployment tooling
+.vercel/
+.vercel-hidden/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local env overrides (DB password, etc.)
+.env
+config.local.properties
+backend/config.properties

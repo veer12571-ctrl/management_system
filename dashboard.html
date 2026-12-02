@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - MNP Management System</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a3a8f'/%3E%3Ctext x='32' y='43' font-size='28' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EM%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <h2 class="logo">MNP System</h2>
+            <div class="nav-links">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="port-request.html">New Request</a>
+                <a href="track-request.html">Track</a>
+                <a href="login.html" id="logout-link">Logout</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="dashboard-greeting">
+            <h1 id="dashboard-name">Hello</h1>
+            <p>Welcome back! Here is an overview of your MNP requests.</p>
+        </section>
+
+        <section class="action-cards">
+            <div class="action-card">
+                <h3>Submit a Request</h3>
+                <p>Start a new mobile number portability request.</p>
+                <a href="port-request.html" class="btn">Apply Now</a>
+            </div>
+            <div class="action-card">
+                <h3>Track Your Request</h3>
+                <p>Check the current status of your submitted requests.</p>
+                <a href="track-request.html" class="btn">Track Now</a>
+            </div>
+        </section>
+
+        <section class="requests-section">
+            <h2>Recent Requests</h2>
+            <p class="muted" id="dashboard-count"></p>
+            <div class="table-wrapper">
+            <table class="request-table">
+                <thead>
+                    <tr>
+                        <th>Request ID</th>
+                        <th>Mobile Number</th>
+                        <th>Current Network</th>
+                        <th>New Network</th>
+                        <th>Status</th>
+                        <th>Submitted</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="requests-body">
+                    <tr>
+                        <td colspan="7" style="text-align:center;">Loading your requests...</td>
+                    </tr>
+                </tbody>
+            </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 MNP Management System. All rights reserved.</p>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

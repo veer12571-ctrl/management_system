@@ -1,0 +1,25 @@
+# Optional local MySQL only. Copy .env.example to .env and set real values.
+# The port is bound to 127.0.0.1 so the database is never exposed publicly.
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: mnp-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD in .env}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-mnp_system}
+      MYSQL_USER: ${MYSQL_USER:?set MYSQL_USER in .env}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?set MYSQL_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${MYSQL_PORT:-3307}:3306"
+    volumes:
+      - mnp-data:/var/lib/mysql
+      - ./backend/database.sql:/docker-entrypoint-initdb.d/01-database.sql:ro
+      - ./backend/migrations:/docker-entrypoint-initdb.d/migrations:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mnp-data:
