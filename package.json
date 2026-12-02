@@ -6,6 +6,6 @@
     "build": "node scripts/build-frontend.js"
   },
   "engines": {
-    "node": "20.x"
+    "node": "26.x"
   }
 }
